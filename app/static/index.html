@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent 2 — Website Intelligence Dashboard</title>
+  
+  <!-- Inter & JetBrains Mono Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/static/css/app.css">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              DEFAULT: '#3f68dd',
+              hover: '#3557c7',
+              light: '#eff4fe',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#fafafa] text-[#2a2f38] font-sans antialiased min-h-screen flex selection:bg-[#3f68dd]/15 selection:text-[#3f68dd]">
+
+  <!-- ======================================================================= -->
+  <!-- LEFT SIDEBAR -->
+  <!-- ======================================================================= -->
+  <aside id="sidebar" class="w-64 bg-white border-r border-[#e5e7eb] flex flex-col justify-between shrink-0 select-none transition-all duration-200 z-30 h-screen sticky top-0">
+    <div class="flex flex-col h-full overflow-hidden">
+      <!-- App Header / Brand Logo -->
+      <div class="h-16 px-4 border-b border-[#e5e7eb] flex items-center justify-between">
+        <a href="#intelligence" class="flex items-center gap-3 group">
+          <!-- SimpleScraper Inspired 4-Square Grid Logo -->
+          <div class="w-8 h-8 rounded-lg bg-[#3f68dd] flex items-center justify-center text-white shadow-xs group-hover:bg-[#3557c7] transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="3" y="3" width="8" height="8" rx="2" fill="white" />
+              <rect x="13" y="3" width="8" height="8" rx="2" fill="white" opacity="0.8" />
+              <rect x="3" y="13" width="8" height="8" rx="2" fill="white" opacity="0.8" />
+              <rect x="13" y="13" width="8" height="8" rx="2" fill="white" opacity="0.6" />
+            </svg>
+          </div>
+          <div class="sidebar-text">
+            <div class="text-sm font-semibold text-[#111318] tracking-tight leading-none">Agent 2 Intel</div>
+            <div class="text-[11px] text-[#6b7280] mt-1 leading-none">Website Intelligence &bull; Exhibitor Explorer</div>
+          </div>
+        </a>
+        <button id="sidebar-toggle-btn" aria-label="Toggle Sidebar" class="p-1.5 rounded-md text-[#9ca3af] hover:text-[#111318] hover:bg-[#f4f4f5] transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/></svg>
+        </button>
+      </div>
+
+      <!-- Engine & Live Connectivity Status Pill -->
+      <div class="p-3 border-b border-[#e5e7eb] bg-[#fafafa]">
+        <div class="bg-white border border-[#e5e7eb] px-3 py-2 rounded-lg flex items-center justify-between text-xs shadow-xs">
+          <div class="flex items-center gap-2">
+            <span class="ss-dot ss-dot-success ss-pulse-success"></span>
+            <span class="text-[#15803d] font-medium text-[11px] sidebar-text">Scrapling 0.5.1 Active</span>
+          </div>
+          <span class="text-[#6b7280] font-mono text-[10px] bg-[#f4f4f5] px-1.5 py-0.5 rounded border border-[#e5e7eb] sidebar-text">Neon DB</span>
+        </div>
+      </div>
+
+      <!-- Main Sidebar Navigation Links -->
+      <nav class="p-3 space-y-1 text-xs font-medium overflow-y-auto flex-1" aria-label="Main Navigation">
+        <div class="text-[10px] font-semibold tracking-wider text-[#9ca3af] uppercase px-3 py-1.5 sidebar-text">Core Platforms</div>
+        
+        <button data-view="overview" class="nav-item">
+          <svg class="w-4 h-4 shrink-0 text-[#6b7280]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          <span class="sidebar-text">Overview</span>
+        </button>
+
+        <button data-view="intelligence" class="nav-item active">
+          <svg class="w-4 h-4 shrink-0 text-[#6b7280]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+          <span class="sidebar-text">Website Intelligence</span>
+          <span class="ml-auto text-[10px] font-semibold bg-[#eff4fe] text-[#3f68dd] px-1.5 py-0.5 rounded-full sidebar-text">Directory</span>
+        </button>
+
+        <button data-view="technologies" class="nav-item">
+          <svg class="w-4 h-4 shrink-0 text-[#6b7280]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
+          <span class="sidebar-text">Technology Intelligence</span>
+        </button>
+
+        <button data-view="history" class="nav-item">
+          <svg class="w-4 h-4 shrink-0 text-[#6b7280]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span class="sidebar-text">Extraction History</span>
+        </button>
+
+        <div class="text-[10px] font-semibold tracking-wider text-[#9ca3af] uppercase px-3 pt-4 py-1.5 sidebar-text">Automation & Exports</div>
+
+        <button data-view="recipes" class="nav-item">
+          <svg class="w-4 h-4 shrink-0 text-[#6b7280]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+          <span class="sidebar-text">Saved Recipes</span>
+        </button>
+
+        <button data-view="exports" class="nav-item">
+          <svg class="w-4 h-4 shrink-0 text-[#6b7280]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span class="sidebar-text">Exports</span>
+        </button>
+
+        <button data-view="settings" class="nav-item">
+          <svg class="w-4 h-4 shrink-0 text-[#6b7280]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span class="sidebar-text">Settings</span>
+        </button>
+      </nav>
+
+      <!-- Sidebar Footer User Pill -->
+      <div class="p-3 border-t border-[#e5e7eb] bg-white">
+        <div class="flex items-center gap-2.5 px-2 py-1.5 rounded-lg hover:bg-[#f4f4f5] transition cursor-pointer">
+          <div class="w-7 h-7 rounded-full bg-[#f4f4f5] border border-[#e5e7eb] flex items-center justify-center text-xs font-semibold text-[#111318]">
+            A2
+          </div>
+          <div class="sidebar-text truncate">
+            <div class="text-xs font-medium text-[#111318] truncate">Agent 2 Local</div>
+            <div class="text-[10px] text-[#6b7280]">v2.1 • 127.0.0.1</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ======================================================================= -->
+  <!-- MAIN CONTENT CONTAINER -->
+  <!-- ======================================================================= -->
+  <div class="flex-1 flex flex-col min-w-0 h-screen overflow-y-auto">
+    
+    <!-- Top Action & Navigation Header -->
+    <header class="h-16 px-6 bg-white border-b border-[#e5e7eb] flex items-center justify-between sticky top-0 z-20">
+      <div class="flex items-center gap-4">
+        <div>
+          <h1 id="header-title" class="text-base font-semibold text-[#111318] tracking-tight">Website Intelligence Directory</h1>
+          <p id="header-subtitle" class="text-xs text-[#6b7280]">Searchable directory of companies, contacts, and lead profiles</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- Scrape Job Selector Dropdown -->
+        <div class="relative flex items-center gap-1.5">
+          <select id="scrape-job-filter" aria-label="Select Scrape Job" class="h-9 pl-3 pr-8 text-xs bg-white border border-[#e5e7eb] rounded-lg text-[#2a2f38] focus:border-[#3f68dd] focus:ring-2 focus:ring-[#3f68dd]/15 outline-none cursor-pointer">
+            <option value="">All Scrape Jobs (Global)</option>
+          </select>
+          <button id="btn-delete-job-header" class="hidden h-9 w-9 flex items-center justify-center text-red-500 hover:text-red-700 hover:bg-red-50 border border-red-200/80 rounded-lg transition-colors cursor-pointer" title="Delete this exhibitor list">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+          </button>
+        </div>
+
+        <!-- Scrapling Engine Badge -->
+        <div class="hidden sm:inline-flex ss-badge ss-badge-brand">
+          <span class="ss-dot ss-dot-brand ss-pulse-brand"></span>
+          Scrapling Engine
+        </div>
+      </div>
+    </header>
+
+    <!-- Main View Panels Wrapper -->
+    <main class="flex-1 p-6 max-w-7xl w-full mx-auto space-y-6">
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 1: OVERVIEW DASHBOARD -->
+      <!-- ===================================================================== -->
+      <section id="view-overview" class="view-panel hidden space-y-6">
+        
+        <!-- Hero Banner Inspired by SimpleScraper Reference -->
+        <div class="ss-card p-6 bg-gradient-to-r from-white via-white to-[#eff4fe]/50 border-[#e5e7eb]">
+          <div class="max-w-3xl space-y-2">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#eff4fe] border border-[#3f68dd]/20 text-[11px] font-semibold text-[#3f68dd]">
+              <span class="ss-dot ss-dot-brand"></span>
+              Agent 2 Enhanced Intelligence Platform
+            </div>
+            <h2 class="text-2xl font-bold text-[#111318] tracking-tight">
+              Get structured data from any website for every workflow.
+            </h2>
+            <p class="text-sm text-[#6b7280] leading-relaxed">
+              Scrapes all exhibitor records across paginated pages with full contact information, physical addresses, verified tech stack detection, and deterministic DB persistence.
+            </p>
+          </div>
+
+          <!-- SimpleScraper Pill Status Banner -->
+          <div class="mt-5 pt-5 border-t border-[#e5e7eb] flex flex-wrap items-center gap-3">
+            <div class="ss-badge ss-badge-success py-1.5 px-3">
+              <svg class="w-4 h-4 text-[#16a34a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              <span><strong>Scrape Completed</strong> <code class="text-[11px] bg-white/60 px-1 py-0.5 rounded ml-1 font-mono">HTML_DETAIL</code></span>
+              <span class="text-[#15803d]/80 text-[11px] ml-1">Full lead profile enrichment</span>
+            </div>
+
+            <div class="ss-badge ss-badge-neutral py-1.5 px-3">
+              <span class="ss-dot ss-dot-brand"></span>
+              <span>Scrapling 0.5.1 In-Memory Engine</span>
+            </div>
+
+            <div class="ss-badge ss-badge-neutral py-1.5 px-3 ml-auto">
+              <span>Database Target: <strong class="text-[#111318]">website_intel</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 KPI Metric Cards Grid -->
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+          <div class="ss-card p-4">
+            <div class="text-[11px] font-semibold text-[#6b7280] uppercase tracking-wider">Total Exhibitors</div>
+            <div id="metric-total-exhibitors" class="text-2xl font-bold text-[#111318] mt-1">--</div>
+            <div class="text-[11px] text-[#6b7280] mt-1 flex items-center gap-1">
+              <span class="text-[#16a34a] font-medium">&uarr; Agent 1</span> source
+            </div>
+          </div>
+
+          <div class="ss-card p-4">
+            <div class="text-[11px] font-semibold text-[#6b7280] uppercase tracking-wider">With Websites</div>
+            <div id="metric-with-websites" class="text-2xl font-bold text-[#111318] mt-1">--</div>
+            <div class="text-[11px] text-[#6b7280] mt-1">Crawlable targets</div>
+          </div>
+
+          <div class="ss-card p-4 border-[#3f68dd]/30 bg-[#eff4fe]/20">
+            <div class="text-[11px] font-semibold text-[#3f68dd] uppercase tracking-wider">Enriched Profiles</div>
+            <div id="metric-enriched-profiles" class="text-2xl font-bold text-[#3f68dd] mt-1">--</div>
+            <div class="text-[11px] text-[#3f68dd] mt-1">Monotonic dossiers</div>
+          </div>
+
+          <div class="ss-card p-4">
+            <div class="text-[11px] font-semibold text-[#6b7280] uppercase tracking-wider">Active Jobs</div>
+            <div id="metric-running-jobs" class="text-2xl font-bold text-[#2563eb] mt-1">0</div>
+            <div class="text-[11px] text-[#6b7280] mt-1 flex items-center gap-1">
+              <span class="ss-dot ss-dot-info"></span> Real-time pool
+            </div>
+          </div>
+
+          <div class="ss-card p-4">
+            <div class="text-[11px] font-semibold text-[#6b7280] uppercase tracking-wider">Success Count</div>
+            <div id="metric-completed-jobs" class="text-2xl font-bold text-[#16a34a] mt-1">--</div>
+            <div class="text-[11px] text-[#16a34a] mt-1">Validated outputs</div>
+          </div>
+
+          <div class="ss-card p-4">
+            <div class="text-[11px] font-semibold text-[#6b7280] uppercase tracking-wider">Failed / Issues</div>
+            <div id="metric-failed-jobs" class="text-2xl font-bold text-[#dc2626] mt-1">0</div>
+            <div class="text-[11px] text-[#dc2626] mt-1">SSRF / Unreachable</div>
+          </div>
+        </div>
+
+        <!-- Live Currently Running Enrichment Progress Bar -->
+        <div id="live-enrichment-bar" class="ss-card p-4 border-[#2563eb]/30 bg-[#eff4fe]/40 hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2563eb] opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#2563eb]"></span>
+              </span>
+              <span class="text-sm font-semibold text-[#111318]">Currently Enriching</span>
+              <span id="live-enrichment-badge" class="ss-badge ss-badge-info text-[11px]">0 running</span>
+            </div>
+            <div id="live-enrichment-summary" class="text-xs font-mono text-[#374151]">
+              0 / 0 targets (0%)
+            </div>
+          </div>
+          <div class="w-full h-2 bg-[#dbeafe] rounded-full overflow-hidden mb-3">
+            <div id="live-enrichment-progress-fill" class="h-full bg-[#2563eb] rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <div id="live-enrichment-targets" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Bulk Scraping Batch Progress & Per-Exhibitor Status -->
+        <div id="bulk-batch-progress-card" class="ss-card overflow-hidden hidden">
+          <div class="px-5 py-4 border-b border-[#e5e7eb] flex flex-wrap items-center justify-between gap-3 bg-[#fafafa]">
+            <div class="flex items-center gap-2.5">
+              <span id="bulk-batch-dot" class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2563eb] opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#2563eb]"></span>
+              </span>
+              <div>
+                <div class="flex items-center gap-2">
+                  <h3 class="text-sm font-semibold text-[#111318]">Bulk Scraping Progress</h3>
+                  <span id="bulk-batch-status-badge" class="ss-badge ss-badge-info text-[11px]">Running</span>
+                </div>
+                <p id="bulk-batch-latest" class="text-xs text-[#6b7280] mt-0.5">Waiting for first exhibitor...</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span id="bulk-batch-percent" class="text-sm font-mono font-semibold text-[#111318]">0%</span>
+            </div>
+          </div>
+
+          <div class="p-5 space-y-4">
+            <!-- Overall Counters -->
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
+              <div class="p-2.5 rounded-lg border border-[#e5e7eb] bg-white">
+                <div class="text-[10px] font-semibold text-[#6b7280] uppercase">Total</div>
+                <div id="bulk-count-total" class="text-lg font-bold text-[#111318] mt-0.5">0</div>
+              </div>
+              <div class="p-2.5 rounded-lg border border-[#e5e7eb] bg-white">
+                <div class="text-[10px] font-semibold text-[#16a34a] uppercase">Completed</div>
+                <div id="bulk-count-completed" class="text-lg font-bold text-[#16a34a] mt-0.5">0</div>
+              </div>
+              <div class="p-2.5 rounded-lg border border-[#e5e7eb] bg-white">
+                <div class="text-[10px] font-semibold text-[#2563eb] uppercase">Running</div>
+                <div id="bulk-count-running" class="text-lg font-bold text-[#2563eb] mt-0.5">0</div>
+              </div>
+              <div class="p-2.5 rounded-lg border border-[#e5e7eb] bg-white">
+                <div class="text-[10px] font-semibold text-[#6b7280] uppercase">Pending</div>
+                <div id="bulk-count-pending" class="text-lg font-bold text-[#6b7280] mt-0.5">0</div>
+              </div>
+              <div class="p-2.5 rounded-lg border border-[#e5e7eb] bg-white">
+                <div class="text-[10px] font-semibold text-[#dc2626] uppercase">Failed</div>
+                <div id="bulk-count-failed" class="text-lg font-bold text-[#dc2626] mt-0.5">0</div>
+              </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full h-2.5 bg-[#e5e7eb] rounded-full overflow-hidden">
+              <div id="bulk-batch-progress-fill" class="h-full bg-[#2563eb] rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <!-- Completion Banner -->
+            <div id="bulk-batch-complete-banner" class="hidden px-3.5 py-2.5 rounded-lg text-xs font-medium border"></div>
+
+            <!-- Individual Exhibitor Status Table -->
+            <div class="overflow-x-auto max-h-80 border border-[#e5e7eb] rounded-lg">
+              <table class="w-full text-left border-collapse">
+                <thead class="sticky top-0 bg-[#f9fafb] z-10">
+                  <tr>
+                    <th class="ss-table-th">Exhibitor</th>
+                    <th class="ss-table-th">Website</th>
+                    <th class="ss-table-th">Status</th>
+                    <th class="ss-table-th">Started</th>
+                    <th class="ss-table-th">Completed</th>
+                    <th class="ss-table-th">Details</th>
+                  </tr>
+                </thead>
+                <tbody id="bulk-batch-items-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Extraction Activity Table -->
+        <div class="ss-card overflow-hidden">
+          <div class="px-5 py-4 border-b border-[#e5e7eb] flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-semibold text-[#111318]">Recent Extraction Activity</h3>
+              <p class="text-xs text-[#6b7280]">Latest website intelligence telemetry and enrichment status</p>
+            </div>
+            <button id="btn-refresh-overview" class="ss-btn-secondary ss-btn-sm">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              Refresh
+            </button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr>
+                  <th class="ss-table-th">#</th>
+                  <th class="ss-table-th">Company / Target</th>
+                  <th class="ss-table-th">Engine</th>
+                  <th class="ss-table-th">Status</th>
+                  <th class="ss-table-th">Duration</th>
+                  <th class="ss-table-th">Finished At</th>
+                  <th class="ss-table-th text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="overview-activity-tbody">
+                <tr>
+                  <td colspan="7" class="ss-table-td text-center py-8 text-[#6b7280]">
+                    Loading recent extraction telemetry...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 2: WEBSITE INTELLIGENCE (PRIMARY DIRECTORY VIEW) -->
+      <!-- ===================================================================== -->
+      <section id="view-intelligence" class="view-panel space-y-4">
+        
+        <!-- Batch Action Toolbar & Single-URL Scrape Banner -->
+        <div class="ss-card p-4 flex flex-wrap items-center justify-between gap-4 bg-gradient-to-r from-white via-white to-[#eff4fe]/40">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-[#eff4fe] border border-[#3f68dd]/20 flex items-center justify-center text-[#3f68dd]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <div>
+              <div class="text-xs font-semibold text-[#111318]">Batch Scrape from Selected URL</div>
+              <div id="scrape-url-summary" class="text-[11px] text-[#6b7280]">Select a source URL above to batch scrape all its exhibitors with 1 click.</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <!-- Scrape All Exhibitors from URL Button -->
+            <button id="btn-scrape-all-url" class="ss-btn-primary h-9 text-xs">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              <span>Scrape All Exhibitors From This URL</span>
+              <span id="btn-scrape-all-badge" class="ml-1 bg-white/20 text-white px-1.5 py-0.5 rounded font-mono text-[10px]">--</span>
+            </button>
+            <!-- Delete Selected Exhibitor List Button -->
+            <button id="btn-delete-selected-job" class="hidden inline-flex items-center gap-1.5 h-9 px-3 text-xs font-medium text-red-600 bg-red-50 hover:bg-red-100 hover:text-red-700 border border-red-200 rounded-lg transition-colors cursor-pointer" title="Delete this exhibitor list">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+              <span>Delete List</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter Bar with Search and Quick Status Chips -->
+        <div class="ss-card p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="relative flex-1 max-w-md">
+              <input type="text" id="explorer-search-input" placeholder="Search company name, domain, booth, or location..." class="ss-input pl-9" />
+              <svg class="w-4 h-4 text-[#9ca3af] absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <span id="explorer-count-badge" class="ss-badge ss-badge-neutral text-xs">Loading...</span>
+              <button id="btn-refresh-explorer" class="ss-btn-secondary ss-btn-sm">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                Refresh
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Status Filter Pills (SimpleScraper Styled) -->
+          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[#e5e7eb]">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#9ca3af] mr-1">Status:</span>
+            <button class="status-filter-pill ss-badge ss-badge-brand px-3 py-1 cursor-pointer font-semibold" data-status="">All</button>
+            <button class="status-filter-pill ss-badge ss-badge-neutral px-3 py-1 cursor-pointer" data-status="UNPROCESSED">Unprocessed</button>
+            <button class="status-filter-pill ss-badge ss-badge-neutral px-3 py-1 cursor-pointer" data-status="COMPLETED">Completed</button>
+            <button class="status-filter-pill ss-badge ss-badge-neutral px-3 py-1 cursor-pointer" data-status="RUNNING">Running</button>
+            <button class="status-filter-pill ss-badge ss-badge-neutral px-3 py-1 cursor-pointer" data-status="FAILED">Failed</button>
+          </div>
+        </div>
+
+        <!-- Floating Batch Selection Action Bar (Shown when rows are checked) -->
+        <div id="batch-selection-bar" class="hidden ss-card p-3 bg-[#111318] text-white flex items-center justify-between shadow-lg">
+          <div class="flex items-center gap-3">
+            <span class="ss-dot ss-dot-brand"></span>
+            <span id="batch-selection-count" class="text-xs font-semibold">0 exhibitors selected</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-scrape-selected" class="ss-btn-primary ss-btn-sm bg-[#3f68dd] hover:bg-[#3557c7] text-white">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              Scrape Selected Exhibitors
+            </button>
+            <button id="btn-deselect-all" class="text-xs text-[#9ca3af] hover:text-white px-2 py-1">
+              Deselect All
+            </button>
+          </div>
+        </div>
+
+        <!-- Exhibitors Table -->
+        <div class="ss-card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr>
+                  <th class="ss-table-th w-10 text-center">
+                    <input type="checkbox" id="cb-select-all" aria-label="Select all exhibitors on this page" class="rounded border-[#d4d4d8] text-[#3f68dd] focus:ring-[#3f68dd]" />
+                  </th>
+                  <th class="ss-table-th">#</th>
+                  <th class="ss-table-th">Company Name</th>
+                  <th class="ss-table-th">Website</th>
+                  <th class="ss-table-th">Booth / Hall</th>
+                  <th class="ss-table-th">Location</th>
+                  <th class="ss-table-th">Enrichment Status</th>
+                  <th class="ss-table-th text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="explorer-tbody">
+                <tr>
+                  <td colspan="8" class="ss-table-td text-center py-12 text-[#6b7280]">
+                    Loading exhibitors...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination Bar -->
+          <div class="px-5 py-3 border-t border-[#e5e7eb] flex items-center justify-between text-xs text-[#6b7280]">
+            <div id="explorer-pagination-info">Showing page 1</div>
+            <div class="flex items-center gap-1.5">
+              <button id="btn-page-prev" class="ss-btn-secondary ss-btn-sm" disabled>&larr; Previous</button>
+              <span id="explorer-page-current" class="px-2 font-mono font-medium text-[#111318]">1</span>
+              <button id="btn-page-next" class="ss-btn-secondary ss-btn-sm">Next &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 3: TECHNOLOGY INTELLIGENCE -->
+      <!-- ===================================================================== -->
+      <section id="view-technologies" class="view-panel hidden space-y-6">
+        <div class="ss-card p-6 space-y-6">
+          <div class="border-b border-[#e5e7eb] pb-4 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="text-lg font-bold text-[#111318]">Technology Stack Intelligence</h2>
+              <p class="text-xs text-[#6b7280] mt-0.5">Aggregated frameworks, web servers, analytics, and infrastructure detected across all analyzed company websites.</p>
+            </div>
+            <div class="relative w-64">
+              <input type="text" id="tech-search-input" placeholder="Search technologies..." class="ss-input pl-8 h-9 text-xs" />
+              <svg class="w-3.5 h-3.5 text-[#9ca3af] absolute left-2.5 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </div>
+          </div>
+
+          <!-- Category Filter Tabs -->
+          <div id="tech-category-tabs" class="flex flex-wrap gap-2">
+            <button class="ss-badge ss-badge-brand px-3 py-1 cursor-pointer" data-category="ALL">All Categories</button>
+          </div>
+
+          <!-- Technologies Grid Container -->
+          <div id="tech-catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 4: EXTRACTION HISTORY -->
+      <!-- ===================================================================== -->
+      <section id="view-history" class="view-panel hidden space-y-4">
+        <div class="ss-card p-4 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="text-base font-bold text-[#111318]">Extraction & Crawl History</h2>
+            <p class="text-xs text-[#6b7280]">Complete audit log of all enrichment executions, durations, and status codes.</p>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <select id="history-status-filter" class="ss-input text-xs max-w-[140px] h-9">
+              <option value="ALL">All Statuses</option>
+              <option value="COMPLETED">Completed</option>
+              <option value="FAILED">Failed</option>
+              <option value="RUNNING">Running</option>
+            </select>
+            <button id="btn-refresh-history" class="ss-btn-secondary ss-btn-sm">Refresh Log</button>
+          </div>
+        </div>
+
+        <div class="ss-card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr>
+                  <th class="ss-table-th">Job UUID</th>
+                  <th class="ss-table-th">Company / Target URL</th>
+                  <th class="ss-table-th">Engine</th>
+                  <th class="ss-table-th">Status</th>
+                  <th class="ss-table-th">Duration</th>
+                  <th class="ss-table-th">Pages Crawled</th>
+                  <th class="ss-table-th">Created At</th>
+                  <th class="ss-table-th text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="history-tbody">
+                <tr>
+                  <td colspan="8" class="ss-table-td text-center py-8 text-[#6b7280]">
+                    Loading extraction history...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 5: SAVED RECIPES -->
+      <!-- ===================================================================== -->
+      <section id="view-recipes" class="view-panel hidden space-y-6">
+        <div class="border-b border-[#e5e7eb] pb-3">
+          <h2 class="text-lg font-bold text-[#111318]">Saved Extraction Recipes</h2>
+          <p class="text-xs text-[#6b7280] mt-0.5">Pre-configured extraction templates for directories, corporate contacts, technology profiling, and e-commerce.</p>
+        </div>
+
+        <div id="recipes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Dynamically populated from /api/recipes -->
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 6: EXPORTS -->
+      <!-- ===================================================================== -->
+      <section id="view-exports" class="view-panel hidden space-y-6">
+        <div class="ss-card p-6 space-y-6">
+          <div class="border-b border-[#e5e7eb] pb-4">
+            <h2 class="text-lg font-bold text-[#111318]">Export Website Intelligence</h2>
+            <p class="text-xs text-[#6b7280] mt-0.5">Export structured data into CSV, JSON, or TSV formats for CRM synchronization and data science pipelines.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="space-y-2">
+              <label class="text-xs font-semibold text-[#111318]">1. Select Dataset</label>
+              <div class="space-y-2">
+                <label class="flex items-center gap-2 p-3 rounded-lg border border-[#e5e7eb] hover:bg-[#fafafa] cursor-pointer">
+                  <input type="radio" name="export-dataset" value="all" checked class="text-[#3f68dd]" />
+                  <div>
+                    <div class="text-xs font-medium text-[#111318]">All Exhibitors &amp; Profiles</div>
+                    <div class="text-[11px] text-[#6b7280]">All Agent 1 exhibitors joined with available Agent 2 intelligence</div>
+                  </div>
+                </label>
+
+                <label class="flex items-center gap-2 p-3 rounded-lg border border-[#e5e7eb] hover:bg-[#fafafa] cursor-pointer">
+                  <input type="radio" name="export-dataset" value="enriched" class="text-[#3f68dd]" />
+                  <div>
+                    <div class="text-xs font-medium text-[#111318]">Enriched Profiles Only</div>
+                    <div class="text-[11px] text-[#6b7280]">Exhibitors with completed Agent 2 company profiles</div>
+                  </div>
+                </label>
+
+                <label class="flex items-center gap-2 p-3 rounded-lg border border-[#e5e7eb] hover:bg-[#fafafa] cursor-pointer">
+                  <input type="radio" name="export-dataset" value="websites" class="text-[#3f68dd]" />
+                  <div>
+                    <div class="text-xs font-medium text-[#111318]">Exhibitors With Websites</div>
+                    <div class="text-[11px] text-[#6b7280]">Only exhibitors that have a declared or discovered website URL</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label class="text-xs font-semibold text-[#111318]">2. Output Format</label>
+              <div class="grid grid-cols-2 gap-3">
+                <button type="button" class="export-format-btn p-4 rounded-lg border border-[#3f68dd] bg-[#eff4fe]/40 text-center font-medium text-xs text-[#3f68dd]" data-format="json">
+                  <div class="font-bold text-sm">JSON</div>
+                  <div class="text-[10px] text-[#6b7280] mt-1">Structured API format</div>
+                </button>
+                <button type="button" class="export-format-btn p-4 rounded-lg border border-[#e5e7eb] hover:bg-[#fafafa] text-center font-medium text-xs text-[#2a2f38]" data-format="csv">
+                  <div class="font-bold text-sm">CSV</div>
+                  <div class="text-[10px] text-[#6b7280] mt-1">Excel & Spreadsheets</div>
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-2 flex flex-col justify-end">
+              <button id="btn-trigger-export" class="ss-btn-primary w-full justify-center h-11 text-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                Generate & Download
+              </button>
+              <div class="text-[11px] text-center text-[#6b7280]">Generates directly from PostgreSQL snapshot</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 7: SETTINGS -->
+      <!-- ===================================================================== -->
+      <section id="view-settings" class="view-panel hidden space-y-6">
+        <div class="ss-card p-6 space-y-6">
+          <div class="border-b border-[#e5e7eb] pb-4">
+            <h2 class="text-lg font-bold text-[#111318]">System & Engine Configuration</h2>
+            <p class="text-xs text-[#6b7280] mt-0.5">Underlying runtime settings, parser engines, isolation boundaries, and database configurations.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="p-4 rounded-lg border border-[#e5e7eb] bg-[#fafafa] space-y-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="text-sm font-semibold text-[#111318]">Scrapling 0.5.1 In-Memory Engine</h3>
+                  <p class="text-xs text-[#6b7280]">CSS and XPath selectors on pre-fetched HTML</p>
+                </div>
+                <span class="ss-badge ss-badge-success text-xs">Active</span>
+              </div>
+              <p class="text-xs text-[#6b7280] leading-relaxed">
+                Scrapling operates strictly as an in-memory DOM extraction engine without invoking browser engines or dynamic network fetches. All networking continues through SafeSession and SafeDNSAdapter.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-lg border border-[#e5e7eb] bg-[#fafafa] space-y-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="text-sm font-semibold text-[#111318]">SafeDNSAdapter & SSRF Guard</h3>
+                  <p class="text-xs text-[#6b7280]">Socket-level IP pinning and private IP rejection</p>
+                </div>
+                <span class="ss-badge ss-badge-success text-xs">Enforced</span>
+              </div>
+              <p class="text-xs text-[#6b7280] leading-relaxed">
+                Prevents DNS rebinding, internal cloud metadata endpoint access (169.254.169.254), and localhost probing. Strict 5MB response ceiling.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-lg border border-[#e5e7eb] bg-[#fafafa] space-y-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="text-sm font-semibold text-[#111318]">Neon Database Schema Isolation</h3>
+                  <p class="text-xs text-[#6b7280]">Two isolated schemas on PostgreSQL</p>
+                </div>
+                <span class="ss-badge ss-badge-success text-xs">Isolated</span>
+              </div>
+              <p class="text-xs text-[#6b7280] leading-relaxed">
+                Agent 1 reads from <code class="font-mono text-[11px] bg-white px-1 py-0.5 rounded border border-[#e5e7eb]">exhibitor_scraper</code>. Agent 2 writes strictly to <code class="font-mono text-[11px] bg-white px-1 py-0.5 rounded border border-[#e5e7eb]">website_intel</code> with atomic promotion.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-lg border border-[#e5e7eb] bg-[#fafafa] space-y-3">
+              <div>
+                <h3 class="text-sm font-semibold text-[#111318]">Environment & Build</h3>
+                <p class="text-xs text-[#6b7280]">Antigravity Agent 2 Build Profile</p>
+              </div>
+              <div class="text-xs font-mono space-y-1 text-[#6b7280]">
+                <div>Python: <span class="text-[#111318]">3.11.7</span></div>
+                <div>Scrapling: <span class="text-[#111318]">0.5.1</span></div>
+                <div>FastAPI: <span class="text-[#111318]">0.115+</span></div>
+                <div>PostgreSQL Driver: <span class="text-[#111318]">psycopg 3.2.4</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- SLIDE-OVER DOSSIER DRAWER (RICH DIRECTORY & CRAWL INTELLIGENCE) -->
+  <!-- ======================================================================= -->
+  <div id="dossier-backdrop" class="fixed inset-0 bg-black/30 backdrop-blur-xs z-40 hidden opacity-0 transition-opacity duration-200"></div>
+
+  <aside id="dossier-drawer" class="fixed inset-y-0 right-0 w-full max-w-2xl bg-white border-l border-[#e5e7eb] shadow-2xl z-50 transform translate-x-full transition-transform duration-200 flex flex-col">
+    <!-- Drawer Header -->
+    <div class="px-6 py-5 border-b border-[#e5e7eb] flex items-center justify-between bg-[#fafafa]">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-[#3f68dd]">Enriched Company Profile</span>
+          <span id="dossier-status-pill" class="ss-badge ss-badge-success text-[10px] py-0 px-1.5">Completed</span>
+        </div>
+        <h2 id="dossier-company-name" class="text-lg font-bold text-[#111318] truncate mt-0.5 max-w-md">Company Name</h2>
+        <a id="dossier-website-link" href="#" target="_blank" rel="noopener noreferrer" class="text-xs text-[#3f68dd] hover:underline flex items-center gap-1 mt-1 truncate">
+          <span>https://example.com</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <!-- Completeness Score Pill -->
+        <div class="text-right">
+          <div class="text-[10px] text-[#6b7280] uppercase tracking-wider font-semibold">Completeness</div>
+          <div id="dossier-completeness-badge" class="text-sm font-bold text-[#16a34a] font-mono">85%</div>
+        </div>
+
+        <button id="btn-close-dossier" aria-label="Close Dossier" class="p-2 rounded-lg text-[#9ca3af] hover:text-[#111318] hover:bg-[#f4f4f5] transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Drawer Tabs -->
+    <div class="px-6 border-b border-[#e5e7eb] flex items-center gap-6 text-xs font-medium bg-white overflow-x-auto">
+      <button class="dossier-tab active py-3 border-b-2 border-[#3f68dd] text-[#3f68dd]" data-tab="overview">Overview</button>
+      <button class="dossier-tab py-3 border-b-2 border-transparent text-[#6b7280] hover:text-[#111318]" data-tab="tech">Tech Stack (<span id="dossier-tab-tech-count">0</span>)</button>
+      <button class="dossier-tab py-3 border-b-2 border-transparent text-[#6b7280] hover:text-[#111318]" data-tab="contacts">Contacts (<span id="dossier-tab-contacts-count">0</span>)</button>
+      <button class="dossier-tab py-3 border-b-2 border-transparent text-[#6b7280] hover:text-[#111318]" data-tab="locations">Locations (<span id="dossier-tab-locations-count">0</span>)</button>
+      <button class="dossier-tab py-3 border-b-2 border-transparent text-[#6b7280] hover:text-[#111318]" data-tab="offerings">Offerings (<span id="dossier-tab-offerings-count">0</span>)</button>
+      <button class="dossier-tab py-3 border-b-2 border-transparent text-[#6b7280] hover:text-[#111318]" data-tab="telemetry">Crawl Telemetry</button>
+    </div>
+
+    <!-- Drawer Tab Contents Container -->
+    <div class="flex-1 overflow-y-auto p-6 space-y-6">
+      
+      <!-- Tab 1: Overview (Rich Unified Intelligence Surface) -->
+      <div id="dossier-panel-overview" class="dossier-panel space-y-5">
+        
+        <!-- Key Highlights Grid -->
+        <div class="grid grid-cols-3 gap-3 text-xs">
+          <div class="p-3 rounded-lg border border-[#e5e7eb] bg-[#fafafa]">
+            <div class="text-[10px] text-[#6b7280] uppercase tracking-wider font-semibold">Booth / Stand</div>
+            <div id="dossier-booth" class="text-xs font-semibold text-[#111318] mt-0.5 truncate">Not declared</div>
+          </div>
+          <div class="p-3 rounded-lg border border-[#e5e7eb] bg-[#fafafa]">
+            <div class="text-[10px] text-[#6b7280] uppercase tracking-wider font-semibold">Category / Sector</div>
+            <div id="dossier-category" class="text-xs font-semibold text-[#111318] mt-0.5 truncate">General Exhibitor</div>
+          </div>
+          <div class="p-3 rounded-lg border border-[#e5e7eb] bg-[#fafafa]">
+            <div class="text-[10px] text-[#6b7280] uppercase tracking-wider font-semibold">Location / City</div>
+            <div id="dossier-city-country" class="text-xs font-semibold text-[#111318] mt-0.5 truncate">India</div>
+          </div>
+        </div>
+
+        <!-- Direct Verified Contacts Banner -->
+        <div class="p-4 rounded-lg border border-[#3f68dd]/20 bg-[#eff4fe]/30 space-y-2">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-[#3f68dd] flex items-center justify-between">
+            <span>Verified Contact Points</span>
+            <span class="text-[10px] font-mono text-[#6b7280]">Agent 1 + Agent 2</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-xs">
+            <div id="dossier-quick-phone-box" class="flex items-center justify-between bg-white px-3 py-2 rounded border border-[#e5e7eb]">
+              <div class="truncate">
+                <div class="text-[10px] text-[#6b7280]">Primary Phone</div>
+                <div id="dossier-quick-phone" class="font-mono text-xs font-medium text-[#111318] truncate">None</div>
+              </div>
+              <button id="btn-copy-quick-phone" class="text-xs text-[#3f68dd] hover:underline shrink-0 ml-2">Copy</button>
+            </div>
+            <div id="dossier-quick-email-box" class="flex items-center justify-between bg-white px-3 py-2 rounded border border-[#e5e7eb]">
+              <div class="truncate">
+                <div class="text-[10px] text-[#6b7280]">Primary Email</div>
+                <div id="dossier-quick-email" class="font-mono text-xs font-medium text-[#111318] truncate">None</div>
+              </div>
+              <button id="btn-copy-quick-email" class="text-xs text-[#3f68dd] hover:underline shrink-0 ml-2">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tech Stack Quick-Preview (Surfaced immediately on Overview) -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-[#6b7280]">Detected Technologies</h4>
+            <span id="dossier-quick-tech-count" class="text-[11px] text-[#3f68dd] font-mono">0 detected</span>
+          </div>
+          <div id="dossier-quick-tech-pills" class="flex flex-wrap gap-1.5 p-3 rounded-lg border border-[#e5e7eb] bg-[#fafafa] min-h-[44px] items-center">
+            <span class="text-xs text-[#9ca3af]">None detected</span>
+          </div>
+        </div>
+
+        <!-- Business Description / Summary -->
+        <div class="space-y-1.5">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-[#6b7280]">Company Description & Summary</h4>
+          <p id="dossier-summary" class="text-xs text-[#2a2f38] leading-relaxed p-3 rounded-lg border border-[#e5e7eb] bg-[#fafafa]">
+            No executive summary extracted.
+          </p>
+        </div>
+
+        <!-- Verified Physical Address -->
+        <div class="space-y-1.5">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-[#6b7280]">Registered Office / Plant Address</h4>
+          <div id="dossier-quick-address" class="text-xs text-[#2a2f38] p-3 rounded-lg border border-[#e5e7eb] bg-[#fafafa] font-medium">
+            Not declared
+          </div>
+        </div>
+
+        <!-- System & Crawl Provenance -->
+        <div class="grid grid-cols-2 gap-4 text-xs">
+          <div class="p-3 rounded-lg border border-[#e5e7eb]">
+            <div class="text-[10px] text-[#6b7280] uppercase tracking-wider font-semibold">Website Published</div>
+            <div id="dossier-published-date" class="font-mono text-xs text-[#111318] mt-0.5">Not declared</div>
+          </div>
+          <div class="p-3 rounded-lg border border-[#e5e7eb]">
+            <div class="text-[10px] text-[#6b7280] uppercase tracking-wider font-semibold">Server Infrastructure</div>
+            <div id="dossier-server-sig" class="font-mono text-xs text-[#111318] mt-0.5">Standard Web Infrastructure</div>
+          </div>
+        </div>
+
+        <!-- Data Quality & Freshness -->
+        <div id="dossier-data-quality-card" class="p-3.5 rounded-lg border border-[#e5e7eb] bg-[#fafafa] space-y-2.5">
+          <div class="text-xs text-[#9ca3af]">Data quality assessment not available.</div>
+        </div>
+
+        <!-- Website Date Intelligence -->
+        <div id="dossier-date-intelligence-card" class="p-3.5 rounded-lg border border-[#e5e7eb] bg-[#fafafa] space-y-3">
+          <div class="text-xs text-[#9ca3af]">Website date intelligence not available.</div>
+        </div>
+
+        <!-- Universal Company Evidence & Capabilities -->
+        <div id="dossier-company-evidence-card" class="p-3.5 rounded-lg border border-[#e5e7eb] bg-[#fafafa] space-y-3">
+          <div class="text-xs text-[#9ca3af]">Structured company evidence not yet extracted.</div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Tech Stack -->
+      <div id="dossier-panel-tech" class="dossier-panel hidden space-y-4">
+        <div id="dossier-tech-container" class="space-y-3">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Tab 3: Contacts -->
+      <div id="dossier-panel-contacts" class="dossier-panel hidden space-y-4">
+        <div id="dossier-contacts-container" class="space-y-2.5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Tab 4: Locations -->
+      <div id="dossier-panel-locations" class="dossier-panel hidden space-y-4">
+        <div id="dossier-locations-container" class="space-y-2.5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Tab 5: Offerings -->
+      <div id="dossier-panel-offerings" class="dossier-panel hidden space-y-4">
+        <div id="dossier-offerings-container" class="space-y-2.5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Tab 6: Telemetry -->
+      <div id="dossier-panel-telemetry" class="dossier-panel hidden space-y-4">
+        <div id="dossier-telemetry-container" class="space-y-3">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+    </div>
+  </aside>
+
+  <!-- DELETE SCRAPE JOB CONFIRMATION MODAL -->
+  <div id="delete-job-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div id="delete-job-backdrop" class="fixed inset-0 bg-black/40 backdrop-blur-sm transition-opacity"></div>
+    <div class="relative bg-white rounded-xl shadow-2xl border border-[#e5e7eb] max-w-md w-full p-6 space-y-4 z-10">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center flex-shrink-0 mt-0.5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold text-[#111318]">Delete Exhibitor List</h3>
+          <p class="text-xs text-[#6b7280] mt-0.5">Are you sure you want to permanently delete this exhibitor list?</p>
+        </div>
+      </div>
+      <div class="bg-[#f9fafb] p-3 rounded-lg border border-[#e5e7eb] text-xs space-y-1.5">
+        <div class="text-[#6b7280]">Target Source URL:</div>
+        <div id="delete-modal-url" class="font-mono font-medium text-[#111318] break-all">--</div>
+        <div class="flex items-center justify-between pt-1 border-t border-[#e5e7eb]">
+          <span class="text-[#6b7280]">Total Exhibitors:</span>
+          <span id="delete-modal-count" class="font-semibold text-red-600">--</span>
+        </div>
+      </div>
+      <p class="text-[11px] text-[#9ca3af]">This will remove the scrape job, all unshared exhibitor records, crawled pages, and enriched intelligence profiles from the database.</p>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button id="btn-cancel-delete-job" class="ss-btn-secondary text-xs h-8 px-3">Cancel</button>
+        <button id="btn-confirm-delete-job" class="h-8 px-3 text-xs font-medium text-white bg-red-600 hover:bg-red-700 rounded-lg shadow-sm transition-colors flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+          <span>Delete Permanently</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none"></div>
+
+  <!-- Application Controller -->
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

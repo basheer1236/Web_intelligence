@@ -1,0 +1,362 @@
+/* app/static/css/app.css — Agent 2 Frontend (SimpleScraper UI Reference) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* SimpleScraper Clean Light Theme Tokens */
+  --ss-canvas: #fafafa;
+  --ss-surface: #ffffff;
+  --ss-sunken: #f4f4f5;
+  --ss-sunken-hover: #e4e4e7;
+  
+  --ss-border: #e5e7eb;
+  --ss-border-strong: #d4d4d8;
+  --ss-border-subtle: #f3f4f6;
+
+  /* Primary Brand Blue */
+  --ss-brand: #3f68dd;
+  --ss-brand-hover: #3557c7;
+  --ss-brand-tint: rgba(63, 104, 221, 0.08);
+  --ss-brand-ring: rgba(63, 104, 221, 0.18);
+  --ss-brand-border: rgba(63, 104, 221, 0.25);
+
+  /* Typography */
+  --ss-ink: #111318;
+  --ss-body: #2a2f38;
+  --ss-muted: #6b7280;
+  --ss-faint: #9ca3af;
+
+  /* Status Colors */
+  --ss-success: #16a34a;
+  --ss-success-bg: #dcfce7;
+  --ss-success-border: #bbf7d0;
+  --ss-success-text: #15803d;
+  --ss-success-dot: #22c55e;
+
+  --ss-error: #dc2626;
+  --ss-error-bg: #fee2e2;
+  --ss-error-border: #fecaca;
+  --ss-error-text: #991b1b;
+  --ss-error-dot: #ef4444;
+
+  --ss-warning: #d97706;
+  --ss-warning-bg: #fef3c7;
+  --ss-warning-border: #fde68a;
+  --ss-warning-text: #92400e;
+  --ss-warning-dot: #f59e0b;
+
+  --ss-info: #2563eb;
+  --ss-info-bg: #dbeafe;
+  --ss-info-border: #bfdbfe;
+  --ss-info-text: #1e40af;
+  --ss-info-dot: #3b82f6;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--ss-canvas);
+  color: var(--ss-body);
+  letter-spacing: -0.011em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code, kbd, samp, pre, .font-mono {
+  font-family: var(--font-mono);
+}
+
+/* SimpleScraper Card Surfaces */
+.ss-card {
+  background-color: var(--ss-surface);
+  border: 1px solid var(--ss-border);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.02);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.ss-card:hover {
+  border-color: var(--ss-border-strong);
+}
+
+.ss-card-interactive:hover {
+  box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.03);
+}
+
+/* SimpleScraper Pill Badges */
+.ss-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.ss-badge-success {
+  background-color: var(--ss-success-bg);
+  border: 1px solid var(--ss-success-border);
+  color: var(--ss-success-text);
+}
+
+.ss-badge-error {
+  background-color: var(--ss-error-bg);
+  border: 1px solid var(--ss-error-border);
+  color: var(--ss-error-text);
+}
+
+.ss-badge-warning {
+  background-color: var(--ss-warning-bg);
+  border: 1px solid var(--ss-warning-border);
+  color: var(--ss-warning-text);
+}
+
+.ss-badge-info {
+  background-color: var(--ss-info-bg);
+  border: 1px solid var(--ss-info-border);
+  color: var(--ss-info-text);
+}
+
+.ss-badge-neutral {
+  background-color: var(--ss-sunken);
+  border: 1px solid var(--ss-border);
+  color: var(--ss-muted);
+}
+
+.ss-badge-brand {
+  background-color: var(--ss-brand-tint);
+  border: 1px solid var(--ss-brand-border);
+  color: var(--ss-brand);
+}
+
+/* Micro Status Dots */
+.ss-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.ss-dot-success { background-color: var(--ss-success-dot); }
+.ss-dot-error { background-color: var(--ss-error-dot); }
+.ss-dot-warning { background-color: var(--ss-warning-dot); }
+.ss-dot-info { background-color: var(--ss-info-dot); }
+.ss-dot-neutral { background-color: var(--ss-faint); }
+.ss-dot-brand { background-color: var(--ss-brand); }
+
+/* Pulse Animation */
+@keyframes ssPulseRing {
+  0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.4); }
+  70% { box-shadow: 0 0 0 6px rgba(22, 163, 74, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+}
+
+.ss-pulse-success {
+  animation: ssPulseRing 2s infinite;
+}
+
+@keyframes ssPulseBlue {
+  0% { box-shadow: 0 0 0 0 rgba(63, 104, 221, 0.4); }
+  70% { box-shadow: 0 0 0 6px rgba(63, 104, 221, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(63, 104, 221, 0); }
+}
+
+.ss-pulse-brand {
+  animation: ssPulseBlue 2s infinite;
+}
+
+/* Micro-Typography for Table Headers */
+.ss-table-th {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ss-muted);
+  background-color: #fafafa;
+  border-bottom: 1px solid var(--ss-border);
+  padding: 10px 16px;
+  text-align: left;
+}
+
+.ss-table-td {
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--ss-body);
+  border-bottom: 1px solid var(--ss-border);
+}
+
+.ss-table-tr {
+  transition: background-color 100ms ease;
+}
+
+.ss-table-tr:hover {
+  background-color: #f8fafc;
+}
+
+/* SimpleScraper Button Styles */
+.ss-btn-primary {
+  background-color: var(--ss-brand);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 150ms ease, box-shadow 150ms ease;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.ss-btn-primary:hover {
+  background-color: var(--ss-brand-hover);
+}
+
+.ss-btn-secondary {
+  background-color: #ffffff;
+  color: var(--ss-body);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--ss-border);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.ss-btn-secondary:hover {
+  background-color: var(--ss-sunken);
+  border-color: var(--ss-border-strong);
+}
+
+.ss-btn-sm {
+  padding: 5px 10px;
+  font-size: 12px;
+  border-radius: 6px;
+}
+
+/* SimpleScraper Form Controls */
+.ss-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  font-size: 13px;
+  background-color: #ffffff;
+  border: 1px solid var(--ss-border);
+  border-radius: 8px;
+  color: var(--ss-ink);
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.ss-input:focus {
+  border-color: var(--ss-brand);
+  box-shadow: 0 0 0 3px var(--ss-brand-ring);
+}
+
+.ss-input::placeholder {
+  color: var(--ss-faint);
+}
+
+/* Sidebar Active Nav Item */
+.nav-item {
+  color: var(--ss-muted);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 150ms ease;
+  width: 100%;
+}
+
+.nav-item:hover {
+  background-color: var(--ss-sunken);
+  color: var(--ss-ink);
+}
+
+.nav-item.active {
+  background-color: var(--ss-brand-tint);
+  color: var(--ss-brand);
+  font-weight: 600;
+}
+
+.nav-item.active svg {
+  color: var(--ss-brand);
+}
+
+/* Minimal Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4d4d8;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a1a1aa;
+}
+
+/* Slide-over Dossier Drawer */
+.drawer-backdrop {
+  transition: opacity 200ms ease;
+}
+
+.drawer-panel {
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Studio 3-panel split layout */
+.studio-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr 420px;
+  gap: 16px;
+  height: calc(100vh - 140px);
+}
+
+@media (max-width: 1280px) {
+  .studio-grid {
+    grid-template-columns: 300px 1fr;
+  }
+  .studio-grid > .studio-preview {
+    grid-column: span 2;
+    height: 400px;
+  }
+}
+
+/* Shimmer Loading Skeleton */
+@keyframes ssShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #f4f4f5 25%, #e4e4e7 50%, #f4f4f5 75%);
+  background-size: 200% 100%;
+  animation: ssShimmer 1.8s infinite ease-in-out;
+  border-radius: 6px;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
